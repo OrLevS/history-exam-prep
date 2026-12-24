@@ -363,7 +363,7 @@ const summaryHtml = (u, full) => `<h1>${esc(u.title)}</h1><ul class="clean">${u.
 const datesHtml = () => `<h1>דף תאריכים</h1><p class="muted">${esc(DATA.datesNote)}</p><div class="terms">${DATA.dates.map(d => `<div><b>${esc(d.d)}</b>: ${esc(d.t)}</div>`).join('')}</div>`;
 P.video = t => ({ph: 'לומדים', sub: 'סרטון קצר', vid: true, render: (el, c) => {
   const v = DATA.videos[t.id];
-  el.innerHTML = `<h1>${esc(t.title)}</h1><video id="vd" controls playsinline preload="none" poster="videos/${t.id}.jpg" src="videos/${t.id}.mp4" aria-label="סרטון: ${esc(t.title)}"></video><p class="small muted" id="vn">דקה אחת. אפשר לעצור ולחזור.${v.note ? ' ' + esc(v.note) : ''}</p>${more('הטקסט של הסרטון', v.ch.map(x => `<p><b>${esc(x[0])}</b><br>${esc(x[1])}</p>`).join(''))}`;
+  el.innerHTML = `<h1>${esc(t.title)}</h1><video id="vd" controls playsinline preload="none" poster="whiteboard/${t.id}.jpg" src="whiteboard/${t.id}.mp4" aria-label="סרטון: ${esc(t.title)}"></video><p class="small muted" id="vn">דקה אחת. אפשר לעצור ולחזור.${v.note ? ' ' + esc(v.note) : ''}</p>${more('הטקסט של הסרטון', v.ch.map(x => `<p><b>${esc(x[0])}</b><br>${esc(x[1])}</p>`).join(''))}`;
   document.getElementById('vd').onerror = e => { e.target.remove(); document.getElementById('vn').textContent = 'הסרטון לא נטען. אפשר להמשיך ללמוד בלעדיו.'; };
   c.main('המשך', c.next); }});
 const topicSteps = t => [
